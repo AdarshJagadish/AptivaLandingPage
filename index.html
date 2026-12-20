@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aptiva Global — Grow Faster. Market Smarter.</title>
+<style>
+:root{
+  --bg-deep:#080b1e;
+  --bg-purple-1:#150a35;
+  --bg-purple-2:#1b0f45;
+  --blue:#3b9dff;
+  --blue-2:#00d4ff;
+  --violet:#8b5cf6;
+  --pink:#ec4899;
+  --glass-bg:rgba(255,255,255,0.045);
+  --glass-bg-strong:rgba(255,255,255,0.07);
+  --glass-border:rgba(255,255,255,0.12);
+  --text-primary:#f5f6fb;
+  --text-muted:#9aa3bd;
+  --text-faint:#6b7590;
+  --radius-lg:20px;
+  --radius-md:14px;
+  --radius-sm:10px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:
+    radial-gradient(ellipse 900px 600px at 78% 8%, rgba(139,92,246,0.35), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 15% 30%, rgba(59,157,255,0.16), transparent 60%),
+    radial-gradient(ellipse 900px 700px at 50% 95%, rgba(139,92,246,0.18), transparent 60%),
+    linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-purple-1) 40%, #0c0a24 70%, var(--bg-deep) 100%);
+  color:var(--text-primary);
+  overflow-x:hidden;
+  min-height:100vh;
+  position:relative;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+}
+
+/* ---------- ambient particles ---------- */
+.particle-field{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+.particle{
+  position:absolute;
+  width:3px;height:3px;
+  border-radius:50%;
+  background:var(--blue-2);
+  box-shadow:0 0 8px 2px rgba(0,212,255,0.6);
+  opacity:0.5;
+  animation:drift linear infinite;
+}
+@keyframes drift{
+  0%{transform:translateY(0) translateX(0); opacity:0;}
+  10%{opacity:0.7;}
+  90%{opacity:0.4;}
+  100%{transform:translateY(-120vh) translateX(30px); opacity:0;}
+}
+
+/* ---------- nav ---------- */
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:22px 64px;
+  background:rgba(8,11,30,0.55);
+  backdrop-filter:blur(18px) saturate(140%);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.logo{
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:-0.02em;
+  color:#fff;
+}
+nav.links{
+  display:flex;
+  gap:36px;
+  list-style:none;
+}
+nav.links a{
+  color:var(--text-muted);
+  text-decoration:none;
+  font-size:14.5px;
+  font-weight:500;
+  position:relative;
+  transition:color 0.25s ease;
+}
+nav.links a.active{color:#fff;}
+nav.links a.active::after{
+  content:'';
+  position:absolute;
+  left:0; right:0; bottom:-8px;
+  height:2px;
+  background:linear-gradient(90deg,var(--blue),var(--blue-2));
+  border-radius:2px;
+}
+nav.links a:hover{color:#fff;}
+.btn-nav-cta{
+  padding:10px 22px;
+  border-radius:999px;
+  border:1px solid rgba(59,157,255,0.5);
+  background:rgba(59,157,255,0.08);
+  color:#fff;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:all 0.25s ease;
+  box-shadow:0 0 0 0 rgba(59,157,255,0.4);
+}
+.btn-nav-cta:hover{
+  background:rgba(59,157,255,0.18);
+  box-shadow:0 0 24px 0 rgba(59,157,255,0.45);
+  transform:translateY(-1px);
+}
+.burger{display:none; background:none; border:none; color:#fff; font-size:24px; cursor:pointer;}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center;
+  padding:100px 64px 90px;
+  max-width:1440px;
+  margin:0 auto;
+}
+.hero-left h1{
+  font-size:56px;
+  line-height:1.08;
+  font-weight:800;
+  letter-spacing:-0.02em;
+  color:#fff;
+  margin-bottom:24px;
+}
+.hero-left p{
+  font-size:16.5px;
+  line-height:1.7;
+  color:var(--text-muted);
+  max-width:480px;
+  margin-bottom:36px;
+}
+.hero-btns{display:flex; gap:16px; flex-wrap:wrap;}
+.btn-primary{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:15px 28px;
+  border-radius:999px;
+  border:none;
+  background:linear-gradient(135deg,var(--blue) 0%, var(--blue-2) 100%);
+  color:#04101f;
+  font-weight:700;
+  font-size:15px;
+  cursor:pointer;
+  box-shadow:0 8px 30px -6px rgba(59,157,255,0.6);
+  transition:transform 0.25s ease, box-shadow 0.25s ease;
+}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:0 12px 36px -4px rgba(59,157,255,0.75);}
+.btn-secondary{
+  display:inline-flex;
+  align-items:center;
+  padding:15px 28px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.25);
+  background:rgba(255,255,255,0.03);
+  color:#fff;
+  font-weight:600;
+  font-size:15px;
+  cursor:pointer;
+  transition:all 0.25s ease;
+}
+.btn-secondary:hover{background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.4);}
+
+/* ---------- dashboard mockup ---------- */
+.hero-right{position:relative; min-height:520px;}
+.dashboard{
+  position:relative;
+  background:rgba(18,16,45,0.55);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:var(--radius-lg);
+  backdrop-filter:blur(20px) saturate(160%);
+  box-shadow:0 30px 90px -20px rgba(59,30,120,0.55), 0 0 60px -10px rgba(59,157,255,0.15);
+  padding:18px;
+  animation:floaty 6s ease-in-out infinite;
+}
+@keyframes floaty{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-14px);}
+}
+.dash-topbar{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-bottom:14px;
+  padding:0 4px;
+}
+.dash-topbar .dot{width:9px;height:9px;border-radius:50%;}
+.dash-topbar .r{background:#ff5f57;}
+.dash-topbar .y{background:#febc2e;}
+.dash-topbar .g{background:#28c840;}
+.dash-url{
+  margin-left:12px;
+  font-size:11px;
+  color:var(--text-faint);
+  background:rgba(255,255,255,0.05);
+  padding:3px 10px;
+  border-radius:6px;
+}
+
+.dash-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  grid-template-rows:auto auto auto;
+  gap:12px;
+}
+.gcard{
+  background:var(--glass-bg-strong);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-sm);
+  padding:12px 14px;
+  position:relative;
+  overflow:hidden;
+}
+.gcard .label{font-size:10px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:4px;}
+.gcard .big{font-size:18px; font-weight:800; color:#fff;}
+.gcard .up{color:#3ee08a; font-size:11px; font-weight:600;}
+
+.seo-card{grid-column:1/3; grid-row:1/2;}
+.seo-row{display:flex; gap:18px;}
+.icon-strip{grid-column:3/4; grid-row:1/2; display:flex; align-items:center; justify-content:space-around; gap:6px;}
+.icon-strip .mini-icon{
+  width:26px;height:26px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,0.08);
+  font-size:13px;
+}
+.social-card{grid-column:3/4; grid-row:2/3;}
+.social-card .row{display:flex; align-items:center; gap:8px;}
+.social-icon{
+  width:26px;height:26px;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;color:#fff;
+}
+.ig{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);}
+.tk{background:#000;border:1px solid rgba(255,255,255,0.2);}
+
+.globe-card{
+  grid-column:1/3; grid-row:2/3;
+  display:flex; align-items:center; justify-content:center;
+  min-height:150px;
+  background:radial-gradient(circle at 50% 50%, rgba(59,157,255,0.12), transparent 70%);
+}
+.ads-card{grid-column:3/4; grid-row:3/4;}
+.gauge-row{grid-column:1/2; grid-row:3/4; display:flex; flex-direction:column; gap:8px;}
+.gauge{display:flex; align-items:center; gap:8px;}
+.gauge-ring{
+  width:34px;height:34px;border-radius:50%;
+  background:conic-gradient(var(--blue-2) 0% 65%, rgba(255,255,255,0.08) 65% 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:700;color:#fff;
+  flex-shrink:0;
+}
+.gauge-ring .inner{width:24px;height:24px;border-radius:50%;background:#150a35;display:flex;align-items:center;justify-content:center;font-size:8px;}
+.ai-card{grid-column:2/3; grid-row:3/4;}
+.ai-card .big{font-size:13px;}
+
+.mini-chart{display:flex; align-items:flex-end; gap:3px; height:34px; margin-top:6px;}
+.mini-chart div{
+  width:6px;
+  border-radius:3px 3px 0 0;
+  background:linear-gradient(180deg,var(--blue-2),var(--blue));
+}
+
+.robot-stage{
+  position:absolute;
+  right:-46px;
+  bottom:-56px;
+  width:220px;
+  height:220px;
+  z-index:3;
+  filter:drop-shadow(0 14px 26px rgba(0,212,255,0.35));
+}
+#robotCanvas{
+  width:100%;
+  height:100%;
+  display:block;
+  cursor:pointer;
+}
+.robot-speech{
+  position:absolute;
+  top:2%;
+  right:64%;
+  padding:8px 14px;
+  font-size:0.78rem;
+  font-weight:600;
+  color:#fff;
+  white-space:nowrap;
+  background:linear-gradient(135deg, rgba(59,157,255,0.92), rgba(139,92,246,0.92));
+  border-radius:12px 12px 4px 12px;
+  box-shadow:0 12px 30px -8px rgba(59,157,255,0.6);
+  opacity:0;
+  transform:translateY(8px) scale(0.92);
+  transition:opacity .3s ease, transform .3s ease;
+  pointer-events:none;
+  z-index:5;
+}
+.robot-speech.show{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+@media (max-width:520px){
+  .robot-stage{ width:150px; height:150px; right:-20px; bottom:-30px; }
+}
+
+/* ---------- services section ---------- */
+.services{
+  position:relative;
+  z-index:1;
+  max-width:1280px;
+  margin:0 auto;
+  padding:20px 64px 100px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+.scard{
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-lg);
+  padding:32px 28px;
+  position:relative;
+  overflow:hidden;
+  backdrop-filter:blur(16px);
+  transition:transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.scard::before{
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(135deg, rgba(59,157,255,0.12), rgba(139,92,246,0.08) 50%, transparent 80%);
+  opacity:0;
+  transition:opacity 0.35s ease;
+}
+.scard:hover{
+  transform:translateY(-8px) scale(1.015);
+  border-color:rgba(59,157,255,0.45);
+  box-shadow:0 24px 50px -18px rgba(59,157,255,0.35), 0 0 0 1px rgba(59,157,255,0.15) inset;
+}
+.scard:hover::before{opacity:1;}
+.scard .sicon{
+  width:52px;height:52px;
+  border-radius:14px;
+  background:linear-gradient(135deg, rgba(59,157,255,0.25), rgba(139,92,246,0.2));
+  border:1px solid rgba(255,255,255,0.15);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;
+  font-size:22px;
+  position:relative;
+  z-index:1;
+}
+.scard h3{font-size:19px; font-weight:700; margin-bottom:10px; position:relative; z-index:1; color:#fff;}
+.scard p{font-size:14px; line-height:1.65; color:var(--text-muted); position:relative; z-index:1;}
+
+/* ---------- stats strip ---------- */
+.stats{
+  position:relative;
+  z-index:1;
+  max-width:1100px;
+  margin:0 auto 100px;
+  padding:0 64px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.stat{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  padding:20px 0;
+  position:relative;
+}
+.stat:not(:last-child)::after{
+  content:'';
+  position:absolute;
+  right:-10px; top:15%; bottom:15%;
+  width:1px;
+  background:rgba(255,255,255,0.1);
+}
+.stat-icon{
+  width:52px;height:52px;
+  border-radius:14px;
+  background:rgba(59,157,255,0.12);
+  border:1px solid rgba(59,157,255,0.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+  flex-shrink:0;
+}
+.stat-num{font-size:38px; font-weight:800; color:#fff; line-height:1;}
+.stat-label{font-size:13.5px; color:var(--text-muted); margin-top:4px;}
+
+/* ---------- testimonials ---------- */
+.testi-head{
+  text-align:center;
+  max-width:640px;
+  margin:0 auto 50px;
+  padding:0 24px;
+  position:relative;
+  z-index:1;
+}
+.testi-head h2{font-size:36px; font-weight:800; color:#fff; margin-bottom:14px;}
+.testi-head p{color:var(--text-muted); font-size:15px; line-height:1.6;}
+
+.carousel-wrap{
+  position:relative;
+  z-index:1;
+  max-width:1440px;
+  margin:0 auto;
+  padding:0 64px 40px;
+  overflow:hidden;
+}
+.carousel-wrap::before,.carousel-wrap::after{
+  content:'';
+  position:absolute; top:0; bottom:40px; width:100px; z-index:2; pointer-events:none;
+}
+.carousel-wrap::before{left:0; background:linear-gradient(90deg, var(--bg-deep), transparent);}
+.carousel-wrap::after{right:0; background:linear-gradient(270deg, var(--bg-deep), transparent);}
+
+.carousel-track{
+  display:flex;
+  gap:24px;
+  width:max-content;
+  animation:scrollX 32s linear infinite;
+}
+.carousel-track:hover{animation-play-state:paused;}
+@keyframes scrollX{
+  0%{transform:translateX(0);}
+  100%{transform:translateX(-50%);}
+}
+.tcard{
+  width:320px;
+  flex-shrink:0;
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-lg);
+  padding:26px 24px;
+  backdrop-filter:blur(16px);
+}
+.tcard .avatar-row{display:flex; align-items:center; gap:12px; margin-bottom:16px;}
+.avatar-initials{
+  width:44px; height:44px;
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+  font-size:14px;
+  font-weight:800;
+  color:#fff;
+  border:2px solid rgba(255,255,255,0.15);
+}
+.tcard .quote{font-size:14px; line-height:1.65; color:#dfe3f0; margin-bottom:18px; min-height:88px;}
+.tcard .name{font-weight:700; font-size:14px; color:#fff;}
+.tcard .role{font-size:12.5px; color:var(--text-faint); display:flex; align-items:center; gap:6px; margin-top:2px;}
+.brand-badge{width:16px; height:16px; border-radius:4px; display:inline-flex; align-items:center; justify-content:center; font-size:9px; font-weight:800;}
+
+.dots{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  padding-bottom:80px;
+  position:relative;
+  z-index:1;
+}
+.dots span{
+  width:7px;height:7px;border-radius:50%;
+  background:rgba(255,255,255,0.25);
+  transition:all 0.3s ease;
+}
+.dots span.active{background:var(--blue-2); width:22px; border-radius:4px;}
+
+footer{
+  text-align:center;
+  padding:30px;
+  color:var(--text-faint);
+  font-size:13px;
+  position:relative;
+  z-index:1;
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+
+/* ---------- shared section label ---------- */
+.section-label{
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--blue-2);
+  margin-bottom:12px;
+}
+.section-label.center{text-align:center;}
+h2.center{text-align:center;}
+
+/* ---------- trust strip ---------- */
+.trust-strip{
+  position:relative;
+  z-index:1;
+  max-width:1280px;
+  margin:0 auto;
+  padding:10px 64px 70px;
+  text-align:center;
+}
+.trust-label{
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  color:var(--text-faint);
+  margin-bottom:26px;
+}
+.trust-logos{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:44px;
+  row-gap:20px;
+}
+.trust-logos span{
+  font-size:19px;
+  font-weight:700;
+  color:var(--text-muted);
+  opacity:0.6;
+  letter-spacing:-0.01em;
+  transition:opacity 0.25s ease, color 0.25s ease;
+}
+.trust-logos span:hover{opacity:1; color:#fff;}
+
+/* ---------- about section ---------- */
+.about{
+  position:relative;
+  z-index:1;
+  max-width:1280px;
+  margin:0 auto;
+  padding:20px 64px 100px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+}
+.about-copy h2{font-size:34px; font-weight:800; color:#fff; margin-bottom:20px; letter-spacing:-0.01em;}
+.about-copy p{font-size:15px; line-height:1.75; color:var(--text-muted); margin-bottom:16px;}
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.about-card{
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-md);
+  padding:22px 20px;
+  backdrop-filter:blur(16px);
+  transition:transform 0.3s ease, border-color 0.3s ease;
+}
+.about-card:hover{transform:translateY(-4px); border-color:rgba(59,157,255,0.4);}
+.about-icon{
+  width:42px;height:42px;
+  border-radius:12px;
+  background:linear-gradient(135deg, rgba(59,157,255,0.25), rgba(139,92,246,0.2));
+  border:1px solid rgba(255,255,255,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+  margin-bottom:14px;
+}
+.about-card h3{font-size:15px; font-weight:700; color:#fff; margin-bottom:8px;}
+.about-card p{font-size:12.5px; line-height:1.55; color:var(--text-muted);}
+
+/* ---------- services head ---------- */
+.services-head{
+  position:relative;
+  z-index:1;
+  max-width:680px;
+  margin:0 auto;
+  padding:0 24px;
+  text-align:center;
+}
+.services-head h2{font-size:34px; font-weight:800; color:#fff; margin-bottom:16px; letter-spacing:-0.01em;}
+.services-intro{font-size:15px; line-height:1.7; color:var(--text-muted);}
+.scard-link{
+  display:inline-block;
+  margin-top:16px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--blue-2);
+  text-decoration:none;
+  position:relative;
+  z-index:1;
+  transition:transform 0.25s ease;
+}
+.scard-link:hover{transform:translateX(3px);}
+
+/* ---------- why choose ---------- */
+.why-choose{
+  position:relative;
+  z-index:1;
+  max-width:1280px;
+  margin:0 auto;
+  padding:20px 64px 100px;
+}
+.why-choose h2{font-size:34px; font-weight:800; color:#fff; margin:14px 0 46px; letter-spacing:-0.01em;}
+.why-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.why-card{
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-lg);
+  padding:28px 22px;
+  text-align:center;
+  backdrop-filter:blur(16px);
+  transition:transform 0.3s ease, border-color 0.3s ease;
+}
+.why-card:hover{transform:translateY(-6px); border-color:rgba(59,157,255,0.4);}
+.why-icon{
+  width:50px;height:50px;
+  margin:0 auto 16px;
+  border-radius:14px;
+  background:linear-gradient(135deg, rgba(59,157,255,0.25), rgba(139,92,246,0.2));
+  border:1px solid rgba(255,255,255,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+}
+.why-card h3{font-size:16px; font-weight:700; color:#fff; margin-bottom:10px;}
+.why-card p{font-size:13px; line-height:1.6; color:var(--text-muted);}
+
+/* ---------- process ---------- */
+.process{
+  position:relative;
+  z-index:1;
+  max-width:1280px;
+  margin:0 auto;
+  padding:20px 64px 100px;
+}
+.process h2{font-size:34px; font-weight:800; color:#fff; margin:14px 0 46px; letter-spacing:-0.01em;}
+.process-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.process-card{
+  position:relative;
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-lg);
+  padding:30px 22px 26px;
+  backdrop-filter:blur(16px);
+  transition:transform 0.3s ease, border-color 0.3s ease;
+}
+.process-card:hover{transform:translateY(-6px); border-color:rgba(59,157,255,0.4);}
+.process-num{
+  font-size:30px;
+  font-weight:800;
+  background:linear-gradient(135deg,var(--blue),var(--blue-2));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  margin-bottom:14px;
+}
+.process-card h3{font-size:16px; font-weight:700; color:#fff; margin-bottom:10px;}
+.process-card p{font-size:13px; line-height:1.6; color:var(--text-muted);}
+
+/* ---------- faq ---------- */
+.faq{
+  position:relative;
+  z-index:1;
+  max-width:840px;
+  margin:0 auto;
+  padding:20px 24px 100px;
+}
+.faq-head{text-align:center; margin-bottom:44px;}
+.faq-head h2{font-size:32px; font-weight:800; color:#fff; letter-spacing:-0.01em;}
+.faq-list{display:flex; flex-direction:column; gap:14px;}
+.faq-item{
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-md);
+  overflow:hidden;
+  backdrop-filter:blur(16px);
+  transition:border-color 0.25s ease;
+}
+.faq-item.open{border-color:rgba(59,157,255,0.4);}
+.faq-q{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  background:none;
+  border:none;
+  cursor:pointer;
+  text-align:left;
+  padding:20px 24px;
+  font-size:15px;
+  font-weight:600;
+  color:#fff;
+}
+.faq-toggle{
+  flex-shrink:0;
+  width:26px;height:26px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(59,157,255,0.14);
+  color:var(--blue-2);
+  font-size:16px;
+  font-weight:700;
+  transition:transform 0.3s ease;
+}
+.faq-item.open .faq-toggle{transform:rotate(45deg);}
+.faq-a{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.35s ease, padding 0.35s ease;
+  padding:0 24px;
+}
+.faq-item.open .faq-a{max-height:260px; padding:0 24px 22px;}
+.faq-a p{font-size:14px; line-height:1.7; color:var(--text-muted);}
+
+/* ---------- final cta ---------- */
+.final-cta{
+  position:relative;
+  z-index:1;
+  max-width:1100px;
+  margin:0 auto 100px;
+  padding:0 24px;
+}
+.final-cta-inner{
+  text-align:center;
+  padding:70px 48px;
+  border-radius:28px;
+  background:
+    radial-gradient(ellipse 500px 300px at 30% 20%, rgba(139,92,246,0.35), transparent 60%),
+    radial-gradient(ellipse 500px 300px at 80% 90%, rgba(59,157,255,0.28), transparent 60%),
+    rgba(255,255,255,0.045);
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(20px);
+}
+.final-cta-inner h2{font-size:36px; font-weight:800; color:#fff; margin-bottom:20px; letter-spacing:-0.01em;}
+.final-cta-inner p{font-size:15.5px; line-height:1.7; color:var(--text-muted); max-width:640px; margin:0 auto 10px;}
+.final-cta-tag{font-weight:700; color:#fff !important; margin-bottom:30px !important;}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr; padding:60px 32px;}
+  .hero-left h1{font-size:42px;}
+  .services{grid-template-columns:1fr 1fr; padding:20px 32px 80px;}
+  .stats{grid-template-columns:1fr; padding:0 32px;}
+  .stats-4{grid-template-columns:1fr 1fr;}
+  .stat:not(:last-child)::after{display:none;}
+  .about{grid-template-columns:1fr; padding:20px 32px 80px;}
+  .about-grid{grid-template-columns:1fr 1fr;}
+  .why-grid{grid-template-columns:1fr 1fr; padding:0;}
+  .why-choose{padding:20px 32px 80px;}
+  .process-grid{grid-template-columns:1fr 1fr;}
+  .process{padding:20px 32px 80px;}
+  .trust-strip{padding:10px 32px 60px;}
+  .trust-logos{gap:28px;}
+  .final-cta-inner{padding:50px 28px;}
+  .final-cta-inner h2{font-size:28px;}
+  header{padding:18px 24px; position:sticky;}
+  nav.links{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    flex-direction:column;
+    gap:0;
+    background:rgba(8,11,30,0.97);
+    backdrop-filter:blur(18px) saturate(140%);
+    padding:8px 24px 18px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  nav.links.open{display:flex;}
+  nav.links a{padding:13px 0; border-bottom:1px solid rgba(255,255,255,0.06);}
+  nav.links a.active::after{display:none;}
+  .burger{display:block;}
+}
+@media (max-width:640px){
+  .services{grid-template-columns:1fr;}
+  .hero-left h1{font-size:34px;}
+  .btn-nav-cta{display:none;}
+  .tcard{width:260px;}
+  .about-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr;}
+  .process-grid{grid-template-columns:1fr;}
+  .stats-4{grid-template-columns:1fr;}
+  .trust-logos{gap:18px;}
+  .trust-logos span{font-size:16px;}
+}
+</style>
+</head>
+<body>
+
+<div class="particle-field" id="particleField"></div>
+
+<header>
+  <div class="logo">Aptiva Global</div>
+  <nav class="links">
+    <a href="#" class="active">Home</a>
+    <a href="#services">Services</a>
+    <a href="#cases">Case Studies</a>
+    <a href="#agency">Agency</a>
+    <a href="#blog">Blog</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="btn-nav-cta">Get Free Strategy Call</button>
+  <button class="burger" aria-label="Toggle menu">☰</button>
+</header>
+
+<section class="hero">
+  <div class="hero-left">
+    <h1>Turn Your Digital Presence Into a Predictable Growth Engine</h1>
+    <p>Rank higher. Attract the right audience. Convert visibility into measurable business results. Aptiva Global is a digital marketing agency built for sustainable, organic growth—no gimmicks, just strategy that works.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">🚀 Start Growing Now</button>
+      <button class="btn-secondary">View Our Services</button>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="dashboard">
+      <div class="dash-topbar">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <span class="dash-url">aptivaglobal.com</span>
+      </div>
+      <div class="dash-grid">
+        <div class="gcard seo-card">
+          <div class="label">SEO Analytics</div>
+          <div class="seo-row">
+            <div>
+              <div class="label">Rank</div>
+              <div class="big">#1</div>
+            </div>
+            <div>
+              <div class="label">Traffic</div>
+              <div class="big up">+240%</div>
+            </div>
+          </div>
+        </div>
+        <div class="gcard icon-strip">
+          <div class="mini-icon">📈</div>
+          <div class="mini-icon">📊</div>
+          <div class="mini-icon">🔍</div>
+          <div class="mini-icon">⚙️</div>
+        </div>
+        <div class="gcard social-card">
+          <div class="label">Social Media Growth</div>
+          <div class="row" style="margin-bottom:8px;">
+            <div class="social-icon ig">📷</div>
+            <div class="social-icon tk">♪</div>
+            <div class="big" style="margin-left:auto;">+145k</div>
+          </div>
+          <div class="label">Followers</div>
+        </div>
+        <div class="gcard globe-card">
+          <svg viewBox="0 0 200 200" width="150" height="150">
+            <defs>
+              <radialGradient id="globeGlow" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#4fc3ff" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#1a3a6b" stop-opacity="0.1"/>
+              </radialGradient>
+            </defs>
+            <circle cx="100" cy="100" r="70" fill="url(#globeGlow)" opacity="0.35"/>
+            <g stroke="#5ec9ff" stroke-width="0.7" fill="none" opacity="0.65">
+              <ellipse cx="100" cy="100" rx="70" ry="70"/>
+              <ellipse cx="100" cy="100" rx="70" ry="26"/>
+              <ellipse cx="100" cy="100" rx="70" ry="48"/>
+              <ellipse cx="100" cy="100" rx="26" ry="70"/>
+              <ellipse cx="100" cy="100" rx="48" ry="70"/>
+              <line x1="30" y1="100" x2="170" y2="100"/>
+            </g>
+            <g fill="#8fe3ff">
+              <circle cx="70" cy="60" r="2"><animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite"/></circle>
+              <circle cx="130" cy="80" r="2"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.4s" repeatCount="indefinite"/></circle>
+              <circle cx="100" cy="140" r="2"><animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/></circle>
+              <circle cx="150" cy="120" r="2"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.2s" repeatCount="indefinite"/></circle>
+              <circle cx="55" cy="115" r="2"><animate attributeName="opacity" values="1;0.4;1" dur="2.6s" repeatCount="indefinite"/></circle>
+            </g>
+          </svg>
+        </div>
+        <div class="gcard gauge-row">
+          <div class="label">Google Ads Metrics</div>
+          <div class="gauge">
+            <div class="gauge-ring"><div class="inner">65%</div></div>
+            <div>
+              <div class="label" style="margin:0;">ROI</div>
+              <div class="big" style="font-size:13px;">+50%</div>
+            </div>
+          </div>
+        </div>
+        <div class="gcard ai-card">
+          <div class="label">AI Automation</div>
+          <div class="big">Optimizing<br>Campaigns</div>
+        </div>
+        <div class="gcard ads-card">
+          <div class="label">ROI</div>
+          <div class="big">5.1x</div>
+          <div class="mini-chart">
+            <div style="height:40%"></div><div style="height:60%"></div><div style="height:45%"></div>
+            <div style="height:80%"></div><div style="height:65%"></div><div style="height:100%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="robot-stage" id="robotStage">
+      <canvas id="robotCanvas"></canvas>
+      <div class="robot-speech" id="robotSpeech"></div>
+    </div>
+  </div>
+</section>
+
+<section class="trust-strip">
+  <p class="trust-label">Trusted by Growing Businesses Worldwide</p>
+  <div class="trust-logos">
+    <span>Microsoft</span>
+    <span>Google</span>
+    <span>Amazon</span>
+    <span>HubSpot</span>
+    <span>Spotify</span>
+    <span>Walmart</span>
+    <span>Adobe</span>
+  </div>
+</section>
+
+<section class="about" id="agency">
+  <div class="about-copy">
+    <p class="section-label">ABOUT APTIVA GLOBAL</p>
+    <h2>Your Strategic Digital Growth Partner</h2>
+    <p>At Aptiva Global, we combine creativity, technology, and data-driven strategies to help businesses thrive in today's competitive digital landscape.</p>
+    <p>From SEO and website development to branding, AI automation, social media marketing, and performance campaigns, our expert team delivers customized solutions designed to increase visibility, improve customer engagement, and maximize ROI.</p>
+    <p>Whether you're launching a startup or scaling an established business, we're committed to helping you achieve long-term digital success.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="about-icon">👥</div>
+      <h3>Experienced Team</h3>
+      <p>Certified professionals with years of expertise in digital marketing, web development, branding, and business technology.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">📊</div>
+      <h3>Data-Driven Strategy</h3>
+      <p>Every decision is backed by analytics, customer insights, and measurable performance metrics.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">💡</div>
+      <h3>Innovative Technology</h3>
+      <p>We leverage AI, automation, cloud technologies, and modern development frameworks to build future-ready businesses.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">📈</div>
+      <h3>Proven Results</h3>
+      <p>Our strategies generate qualified leads, higher conversions, increased traffic, and sustainable business growth.</p>
+    </div>
+  </div>
+</section>
+
+<div class="services-head">
+  <p class="section-label">WHAT WE DO</p>
+  <h2>Digital Marketing & Technology Services</h2>
+  <p class="services-intro">We provide end-to-end digital solutions that help businesses increase online visibility, generate leads, improve customer engagement, and accelerate growth.</p>
+</div>
+
+<section class="services" id="services">
+  <div class="scard">
+    <div class="sicon">🔎</div>
+    <h3>SEO Optimization</h3>
+    <p>Improve your Google rankings, increase organic traffic, and attract customers actively searching for your products and services with our comprehensive SEO strategies.</p>
+    <a class="scard-link" href="#contact">Learn More →</a>
+  </div>
+  <div class="scard">
+    <div class="sicon">💬</div>
+    <h3>Social Media Marketing</h3>
+    <p>Build a powerful brand presence across Facebook, Instagram, LinkedIn, YouTube, and other platforms through engaging content and targeted campaigns.</p>
+    <a class="scard-link" href="#contact">Learn More →</a>
+  </div>
+  <div class="scard">
+    <div class="sicon">⚡</div>
+    <h3>Google Ads (PPC)</h3>
+    <p>Drive immediate, high-quality traffic with expertly managed Google Ads campaigns focused on maximizing ROI and conversions.</p>
+    <a class="scard-link" href="#contact">Learn More →</a>
+  </div>
+  <div class="scard">
+    <div class="sicon">💻</div>
+    <h3>Website Development</h3>
+    <p>Build modern, responsive, SEO-friendly websites that deliver exceptional user experiences and convert visitors into customers.</p>
+    <a class="scard-link" href="#contact">Learn More →</a>
+  </div>
+  <div class="scard">
+    <div class="sicon">🎨</div>
+    <h3>Branding & Creative Design</h3>
+    <p>Create memorable brands with impactful logo design, brand identity, UI/UX design, marketing creatives, and visual storytelling.</p>
+    <a class="scard-link" href="#contact">Learn More →</a>
+  </div>
+  <div class="scard">
+    <div class="sicon">🤖</div>
+    <h3>AI & Business Automation</h3>
+    <p>Automate repetitive processes, improve productivity, enhance customer experiences, and streamline operations with intelligent AI solutions.</p>
+    <a class="scard-link" href="#contact">Learn More →</a>
+  </div>
+</section>
+
+<section class="why-choose" id="why-choose">
+  <p class="section-label center">WHY CHOOSE APTIVA GLOBAL</p>
+  <h2 class="center">Why Businesses Choose Aptiva Global</h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🎯</div>
+      <h3>Results-Driven Strategies</h3>
+      <p>Our marketing campaigns are focused on measurable business outcomes, increased revenue, and long-term growth.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🏆</div>
+      <h3>Certified Digital Experts</h3>
+      <p>Our experienced professionals stay updated with the latest technologies, SEO trends, AI innovations, and marketing best practices.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📋</div>
+      <h3>Transparent Reporting</h3>
+      <p>Receive clear performance reports, campaign insights, and actionable recommendations to track your growth.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🤝</div>
+      <h3>Dedicated Customer Support</h3>
+      <p>We work as an extension of your team, providing continuous support, strategic guidance, and prompt assistance whenever you need it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <p class="section-label center">OUR PROCESS</p>
+  <h2 class="center">Our Proven 4-Step Digital Growth Process</h2>
+  <div class="process-grid">
+    <div class="process-card">
+      <div class="process-num">01</div>
+      <h3>Discovery</h3>
+      <p>We understand your business, industry, audience, goals, and competitors before creating a customized strategy.</p>
+    </div>
+    <div class="process-card">
+      <div class="process-num">02</div>
+      <h3>Strategy</h3>
+      <p>Our experts develop a comprehensive roadmap using SEO, branding, content, advertising, and technology solutions.</p>
+    </div>
+    <div class="process-card">
+      <div class="process-num">03</div>
+      <h3>Execution</h3>
+      <p>We implement high-performing campaigns, develop digital assets, optimize performance, and monitor results continuously.</p>
+    </div>
+    <div class="process-card">
+      <div class="process-num">04</div>
+      <h3>Growth</h3>
+      <p>Through ongoing optimization, reporting, and innovation, we help your business achieve sustainable long-term success.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stats stats-4">
+  <div class="stat">
+    <div class="stat-icon">🎯</div>
+    <div>
+      <div class="stat-num" data-target="50" data-suffix="+">0</div>
+      <div class="stat-label">Projects Successfully Delivered</div>
+    </div>
+  </div>
+  <div class="stat">
+    <div class="stat-icon">😊</div>
+    <div>
+      <div class="stat-num" data-target="50" data-suffix="+">0</div>
+      <div class="stat-label">Happy Clients Worldwide</div>
+    </div>
+  </div>
+  <div class="stat">
+    <div class="stat-icon">🌐</div>
+    <div>
+      <div class="stat-num" data-target="5" data-suffix="+">0</div>
+      <div class="stat-label">Countries Served</div>
+    </div>
+  </div>
+  <div class="stat">
+    <div class="stat-icon">⭐</div>
+    <div>
+      <div class="stat-num" data-target="98" data-suffix="%">0</div>
+      <div class="stat-label">Client Satisfaction Rate</div>
+    </div>
+  </div>
+</section>
+
+<div class="testi-head">
+  <p class="section-label center">CLIENT TESTIMONIALS</p>
+  <h2>What Our Clients Say</h2>
+  <p>Businesses across industries trust Aptiva Global to deliver measurable results through innovative digital marketing and technology solutions.</p>
+</div>
+
+<div class="carousel-wrap">
+  <div class="carousel-track" id="track"></div>
+</div>
+
+<div class="dots">
+  <span class="active"></span><span></span><span></span><span></span>
+</div>
+
+<section class="faq" id="faq">
+  <div class="faq-head">
+    <p class="section-label center">FREQUENTLY ASKED QUESTIONS</p>
+    <h2>Everything You Need to Know About Our Digital Services</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q">
+        <span>What digital marketing services does Aptiva Global offer?</span>
+        <span class="faq-toggle">+</span>
+      </button>
+      <div class="faq-a"><p>Aptiva Global provides comprehensive digital marketing and technology solutions, including Search Engine Optimization (SEO), Social Media Marketing, Google Ads (PPC), Website Design and Development, Branding, Content Marketing, AI Automation, Performance Marketing, and Business Growth Consulting. Our strategies are customized to meet your business objectives and maximize ROI.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">
+        <span>How can SEO help my business grow?</span>
+        <span class="faq-toggle">+</span>
+      </button>
+      <div class="faq-a"><p>SEO improves your website's visibility on search engines like Google, helping your business attract more qualified organic traffic. Higher rankings increase brand awareness, generate quality leads, improve credibility, and drive long-term business growth without relying solely on paid advertising.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">
+        <span>How long does it take to see results from digital marketing?</span>
+        <span class="faq-toggle">+</span>
+      </button>
+      <div class="faq-a"><p>The timeline depends on the service and your business goals. SEO generally delivers noticeable improvements within 3–6 months, while Google Ads and social media advertising can generate traffic and leads almost immediately. We provide ongoing optimization and transparent reporting to ensure consistent performance.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">
+        <span>Do you develop custom websites for businesses?</span>
+        <span class="faq-toggle">+</span>
+      </button>
+      <div class="faq-a"><p>Yes. We design and develop modern, responsive, SEO-friendly websites tailored to your business needs. Our websites are optimized for speed, user experience, mobile devices, and conversions, helping you turn visitors into customers.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">
+        <span>Why should I choose Aptiva Global as my digital growth partner?</span>
+        <span class="faq-toggle">+</span>
+      </button>
+      <div class="faq-a"><p>Aptiva Global combines industry expertise, data-driven strategies, creative thinking, and advanced technology to deliver measurable business results. Our experienced team focuses on transparency, innovation, personalized service, and long-term partnerships to help businesses grow confidently in the digital world.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" id="contact">
+  <div class="final-cta-inner">
+    <h2>Ready to Accelerate Your Business Growth?</h2>
+    <p>Whether you're looking to improve your search rankings, build a high-performing website, generate more leads, strengthen your brand, or automate your business with AI, Aptiva Global is your trusted digital transformation partner.</p>
+    <p class="final-cta-tag">Let's build your next success story together.</p>
+    <button class="btn-primary">Book Your Free Consultation →</button>
+  </div>
+</section>
+
+<footer>© 2026 Aptiva Global. All rights reserved.</footer>
+
+<script>
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item => {
+  const q = item.querySelector('.faq-q');
+  q.addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+// mobile nav toggle
+const burgerBtn = document.querySelector('.burger');
+const navLinksEl = document.querySelector('nav.links');
+if (burgerBtn && navLinksEl) {
+  burgerBtn.addEventListener('click', () => navLinksEl.classList.toggle('open'));
+  navLinksEl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinksEl.classList.remove('open')));
+}
+
+// ambient particles
+const field = document.getElementById('particleField');
+for(let i=0;i<28;i++){
+  const p = document.createElement('div');
+  p.className='particle';
+  p.style.left = Math.random()*100+'%';
+  p.style.top = 60+Math.random()*40+'%';
+  p.style.animationDuration = (8+Math.random()*10)+'s';
+  p.style.animationDelay = (Math.random()*10)+'s';
+  p.style.opacity = 0.3+Math.random()*0.5;
+  field.appendChild(p);
+}
+
+// counters
+const counters = document.querySelectorAll('.stat-num');
+const animateCounter = (el) => {
+  const target = parseInt(el.getAttribute('data-target'));
+  const suffix = el.getAttribute('data-suffix');
+  let current = 0;
+  const duration = 1600;
+  const start = performance.now();
+  function step(now){
+    const progress = Math.min((now-start)/duration, 1);
+    const eased = 1 - Math.pow(1-progress, 3);
+    current = Math.floor(eased*target);
+    el.textContent = current + suffix;
+    if(progress < 1) requestAnimationFrame(step);
+    else el.textContent = target + suffix;
+  }
+  requestAnimationFrame(step);
+};
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      animateCounter(entry.target);
+      obs.unobserve(entry.target);
+    }
+  });
+},{threshold:0.5});
+counters.forEach(c=>obs.observe(c));
+
+// testimonials data
+const testimonials = [
+  {name:"Ravi Sharma", role:"CEO, TrendyMart", brand:"T", color:"#3b82f6",
+   quote:"Aptiva Global transformed our online presence. Their SEO and digital marketing strategies significantly increased our website traffic and lead generation."},
+  {name:"Priya Nair", role:"Marketing Head, MediCare Plus", brand:"M", color:"#ec4899",
+   quote:"The team is professional, responsive, and highly knowledgeable. Their marketing campaigns helped us scale faster than expected."},
+  {name:"Arjun Patel", role:"Founder, UrbanNest Realty", brand:"U", color:"#10b981",
+   quote:"Working with Aptiva Global has been one of the best decisions for our business. Their expertise consistently delivers outstanding results."},
+];
+const track = document.getElementById('track');
+const initials = (name) => name.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();
+const renderCard = (t) => `
+  <div class="tcard">
+    <div class="avatar-row">
+      <div class="avatar-initials" style="background:${t.color}">${initials(t.name)}</div>
+      <div>
+        <div class="name">${t.name}</div>
+        <div class="role"><span class="brand-badge" style="background:${t.color}">${t.brand}</span>${t.role}</div>
+      </div>
+    </div>
+    <div class="quote">"${t.quote}"</div>
+  </div>
+`;
+track.innerHTML = testimonials.map(renderCard).join('') + testimonials.map(renderCard).join('');
+
+// dots cycle (visual only, matches static reference)
+let dotIndex = 0;
+const dots = document.querySelectorAll('.dots span');
+setInterval(()=>{
+  dots.forEach(d=>d.classList.remove('active'));
+  dotIndex = (dotIndex+1)%dots.length;
+  dots[dotIndex].classList.add('active');
+}, 3000);
+</script>
+
+<!-- ================= 3D AI ROBOT MASCOT (Three.js, procedural) ================= -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js';
+
+const lerp  = (a, b, t) => a + (b - a) * t;
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+const rand  = (min, max) => Math.random() * (max - min) + min;
+
+const stage  = document.getElementById('robotStage');
+const canvas = document.getElementById('robotCanvas');
+
+if (stage && canvas) {
+  const scene = new THREE.Scene();
+
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+  camera.position.set(0, 0.35, 8.5);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+
+  function resizeRenderer() {
+    const w = stage.clientWidth;
+    const h = stage.clientHeight;
+    if (w === 0 || h === 0) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  resizeRenderer();
+  new ResizeObserver(resizeRenderer).observe(stage);
+  window.addEventListener('resize', resizeRenderer);
+
+  /* -------- lighting -------- */
+  scene.add(new THREE.AmbientLight(0x8888ff, 0.55));
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.1);
+  keyLight.position.set(2.5, 3.5, 4);
+  scene.add(keyLight);
+  const rimLight = new THREE.DirectionalLight(0x9b8cff, 1.2);
+  rimLight.position.set(-3, 1.5, -3);
+  scene.add(rimLight);
+  const purpleGlow = new THREE.PointLight(0x7c4dff, 6, 8, 2);
+  purpleGlow.position.set(-1.3, 0.2, 1.6);
+  scene.add(purpleGlow);
+  const blueGlow = new THREE.PointLight(0x5c7cff, 4, 8, 2);
+  blueGlow.position.set(1.6, -1, 1.2);
+  scene.add(blueGlow);
+  const fillLight = new THREE.PointLight(0xffffff, 0.6, 10, 2);
+  fillLight.position.set(0, -1.5, 3);
+  scene.add(fillLight);
+
+  /* -------- materials -------- */
+  const shellMat = new THREE.MeshPhysicalMaterial({ color: 0xf5f6fa, roughness: 0.32, metalness: 0.04, clearcoat: 0.8, clearcoatRoughness: 0.2 });
+  const screenMat = new THREE.MeshPhysicalMaterial({ color: 0x050912, roughness: 0.15, metalness: 0.25, clearcoat: 1, clearcoatRoughness: 0.06, emissive: 0x081428, emissiveIntensity: 0.4 });
+  const accentMat = new THREE.MeshPhysicalMaterial({ color: 0x3b9dff, roughness: 0.3, metalness: 0.1, clearcoat: 0.6 });
+  const eyeMat = new THREE.MeshStandardMaterial({ color: 0x9be9ff, emissive: 0x4fc3ff, emissiveIntensity: 1.6, roughness: 0.25, toneMapped: false });
+  const darkAccentMat = new THREE.MeshPhysicalMaterial({ color: 0x0a1a33, roughness: 0.4, metalness: 0.3, clearcoat: 0.6 });
+  const bracketMat = new THREE.MeshStandardMaterial({ color: 0x8fd9ff, emissive: 0x4fc3ff, emissiveIntensity: 0.9, roughness: 0.3, toneMapped: false });
+  const highlightMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 2, toneMapped: false });
+  const blushMat = new THREE.MeshStandardMaterial({ color: 0xff9fc7, emissive: 0xff6fa8, emissiveIntensity: 0.2, roughness: 0.6, transparent: true, opacity: 0.5 });
+  const glowMat = new THREE.MeshBasicMaterial({ color: 0x4fc3ff, transparent: true, opacity: 0.28 });
+
+  /* -------- build robot -------- */
+  const robot = new THREE.Group();
+  scene.add(robot);
+  const floatGroup = new THREE.Group();
+  robot.add(floatGroup);
+
+  /* chibi proportions: rounded-square screen head, egg body, no legs */
+  const headPivot = new THREE.Group();
+  headPivot.position.set(0, 1.0, 0);
+  floatGroup.add(headPivot);
+
+  const head = new THREE.Mesh(new RoundedBoxGeometry(1.5, 1.28, 1.02, 6, 0.4), shellMat);
+  headPivot.add(head);
+
+  /* flat dark screen face set into the front of the head */
+  const screen = new THREE.Mesh(new RoundedBoxGeometry(1.06, 0.72, 0.1, 4, 0.18), screenMat);
+  screen.position.set(0, 0.0, 0.5);
+  headPivot.add(screen);
+
+  /* big glowing flat-circle eyes (no pupils, just soft light discs) */
+  function makeEye(x) {
+    const eyeGroup = new THREE.Group();
+    eyeGroup.position.set(x, 0.0, 0.56);
+
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.04, 32), eyeMat);
+    disc.rotation.x = Math.PI / 2;
+    eyeGroup.add(disc);
+
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(0.028, 12, 12), highlightMat);
+    dot.position.set(-0.045, 0.05, 0.03);
+    eyeGroup.add(dot);
+
+    return { group: eyeGroup, dot };
+  }
+  const leftEye = makeEye(-0.27);
+  const rightEye = makeEye(0.27);
+  headPivot.add(leftEye.group, rightEye.group);
+
+  /* small rounded-cap corner brackets (soft, curved tips instead of hard right angles) */
+  function makeCornerBracket(x, y) {
+    const g = new THREE.Group();
+    g.position.set(x, y, 0.56);
+    const h = new THREE.Mesh(new THREE.CapsuleGeometry(0.011, 0.08, 4, 8), bracketMat);
+    h.rotation.z = Math.PI / 2;
+    h.position.set(-Math.sign(x) * 0.05, 0, 0);
+    g.add(h);
+    const v = new THREE.Mesh(new THREE.CapsuleGeometry(0.011, 0.08, 4, 8), bracketMat);
+    v.position.set(0, -Math.sign(y) * 0.05, 0);
+    g.add(v);
+    return g;
+  }
+  headPivot.add(
+    makeCornerBracket(-0.47, 0.3), makeCornerBracket(0.47, 0.3),
+    makeCornerBracket(-0.47, -0.3), makeCornerBracket(0.47, -0.3)
+  );
+
+  /* rosy blush for extra cuteness */
+  function makeBlush(x) {
+    const blush = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 16), blushMat);
+    blush.scale.set(1, 0.55, 0.2);
+    blush.position.set(x, -0.17, 0.5);
+    return blush;
+  }
+  headPivot.add(makeBlush(-0.52), makeBlush(0.52));
+
+  /* side "ears" styled like padded headphone cups: flattened pad + blue rim ring */
+  function makeEarPad(x) {
+    const ear = new THREE.Group();
+    ear.position.set(x, -0.02, 0.04);
+    const pad = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 24), shellMat);
+    pad.scale.set(0.5, 1, 1);
+    ear.add(pad);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.024, 12, 28), accentMat);
+    rim.rotation.y = Math.PI / 2;
+    rim.position.x = x > 0 ? 0.085 : -0.085;
+    ear.add(rim);
+    return ear;
+  }
+  headPivot.add(makeEarPad(-0.84), makeEarPad(0.84));
+
+  /* just two antennas: a thin stick with a round ball tip, tilted outward */
+  function makeAntenna(x, sign) {
+    const g = new THREE.Group();
+    g.position.set(x, 0.62, 0.02);
+    g.rotation.z = sign * 0.22;
+    const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.024, 0.26, 12), shellMat);
+    stick.position.set(0, 0.13, 0);
+    g.add(stick);
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.065, 16, 16), accentMat);
+    ball.position.set(0, 0.27, 0);
+    g.add(ball);
+    return g;
+  }
+  headPivot.add(makeAntenna(-0.22, -1), makeAntenna(0.22, 1));
+
+  /* egg-shaped chibi body: white lower half, blue shoulder mantle up top */
+  const body = new THREE.Mesh(new THREE.SphereGeometry(0.55, 32, 32), shellMat);
+  body.scale.set(1, 1.12, 0.86);
+  body.position.set(0, -0.02, 0);
+  floatGroup.add(body);
+
+  const mantle = new THREE.Mesh(new THREE.SphereGeometry(0.575, 32, 32, 0, Math.PI * 2, 0, Math.PI * 0.62), accentMat);
+  mantle.scale.set(1, 0.72, 0.88);
+  mantle.position.set(0, 0.28, 0);
+  floatGroup.add(mantle);
+
+  /* white "drip" running down the front from the mantle into the belly */
+  const drip = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.42, 20), shellMat);
+  drip.rotation.x = Math.PI;
+  drip.position.set(0, 0.06, 0.44);
+  floatGroup.add(drip);
+  const dripCap = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 16), shellMat);
+  dripCap.position.set(0, 0.25, 0.44);
+  floatGroup.add(dripCap);
+
+  /* AI badge centered on the body */
+  function makeAIBadge() {
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 128;
+    const ctx = c.getContext('2d');
+    ctx.beginPath();
+    ctx.arc(64, 64, 58, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(8,20,40,0.92)';
+    ctx.fill();
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = '#4fc3ff';
+    ctx.stroke();
+    ctx.font = 'bold 54px Arial';
+    ctx.fillStyle = '#9be9ff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = '#4fc3ff';
+    ctx.shadowBlur = 14;
+    ctx.fillText('AI', 64, 68);
+    const texture = new THREE.CanvasTexture(c);
+    const mat = new THREE.MeshBasicMaterial({ map: texture, transparent: true, toneMapped: false });
+    return new THREE.Mesh(new THREE.CircleGeometry(0.15, 32), mat);
+  }
+  const badgeGlow = new THREE.Mesh(new THREE.CircleGeometry(0.18, 32), glowMat);
+  badgeGlow.position.set(0, -0.02, 0.475);
+  floatGroup.add(badgeGlow);
+  const aiBadge = makeAIBadge();
+  aiBadge.position.set(0, -0.02, 0.49);
+  floatGroup.add(aiBadge);
+
+  /* rounded flipper arms: blue shoulder cap + soft white paddle hand, like the reference */
+  function makeArm(x, sign) {
+    const shoulder = new THREE.Group();
+    shoulder.position.set(x, 0.2, 0);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.095, 16, 16), accentMat);
+    shoulder.add(cap);
+    const paddle = new THREE.Mesh(new THREE.CapsuleGeometry(0.14, 0.2, 8, 16), shellMat);
+    paddle.rotation.z = sign * 0.45;
+    paddle.scale.set(0.85, 1, 0.62);
+    paddle.position.set(sign * 0.16, -0.19, 0);
+    shoulder.add(paddle);
+    return shoulder;
+  }
+  const leftArm = makeArm(-0.56, -1);
+  const rightArm = makeArm(0.56, 1);
+  floatGroup.add(leftArm, rightArm);
+
+  /* no legs — the egg body ends in its own smooth curve, with a soft glowing base underneath */
+  const baseGlow = new THREE.Mesh(new THREE.CircleGeometry(0.44, 32), glowMat);
+  baseGlow.rotation.x = -Math.PI / 2;
+  baseGlow.position.set(0, -0.64, 0);
+  floatGroup.add(baseGlow);
+  const baseGlowSoft = new THREE.Mesh(new THREE.CircleGeometry(0.62, 32), new THREE.MeshBasicMaterial({ color: 0x4fc3ff, transparent: true, opacity: 0.12 }));
+  baseGlowSoft.rotation.x = -Math.PI / 2;
+  baseGlowSoft.position.set(0, -0.65, 0);
+  floatGroup.add(baseGlowSoft);
+
+
+  const hitSphere = new THREE.Mesh(new THREE.SphereGeometry(1.2, 12, 12), new THREE.MeshBasicMaterial({ visible: false }));
+  hitSphere.position.set(0, 0.55, 0);
+  floatGroup.add(hitSphere);
+
+  robot.scale.setScalar(1.5);
+  robot.position.set(0.1, -0.1, 0);
+
+  /* -------- ambient particles -------- */
+  const PARTICLE_COUNT = 90;
+  const particleGeo = new THREE.BufferGeometry();
+  const positions = new Float32Array(PARTICLE_COUNT * 3);
+  const particleColors = new Float32Array(PARTICLE_COUNT * 3);
+  const blueC = new THREE.Color(0x4fc3ff);
+  const violetC = new THREE.Color(0x8b5cf6);
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+    const radius = rand(1.6, 3.2);
+    const theta = rand(0, Math.PI * 2);
+    const phi = rand(0, Math.PI);
+    positions[i * 3]     = radius * Math.sin(phi) * Math.cos(theta);
+    positions[i * 3 + 1] = radius * Math.cos(phi) * 0.6;
+    positions[i * 3 + 2] = radius * Math.sin(phi) * Math.sin(theta) * 0.6;
+    const c = Math.random() > 0.5 ? blueC : violetC;
+    particleColors[i * 3] = c.r;
+    particleColors[i * 3 + 1] = c.g;
+    particleColors[i * 3 + 2] = c.b;
+  }
+  particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  particleGeo.setAttribute('color', new THREE.BufferAttribute(particleColors, 3));
+  const particleMat = new THREE.PointsMaterial({ size: 0.026, vertexColors: true, transparent: true, opacity: 0.5, depthWrite: false, sizeAttenuation: true });
+  const particles = new THREE.Points(particleGeo, particleMat);
+  particles.position.copy(robot.position);
+  particles.position.y += 0.4;
+  scene.add(particles);
+
+  /* -------- click burst -------- */
+  function spawnBurst(origin) {
+    const count = 22;
+    const geo = new THREE.BufferGeometry();
+    const pos = new Float32Array(count * 3);
+    const vel = [];
+    for (let i = 0; i < count; i++) {
+      pos[i * 3] = origin.x; pos[i * 3 + 1] = origin.y; pos[i * 3 + 2] = origin.z;
+      const dir = new THREE.Vector3(rand(-1, 1), rand(-0.3, 1), rand(-1, 1)).normalize();
+      vel.push(dir.multiplyScalar(rand(0.02, 0.05)));
+    }
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const mat = new THREE.PointsMaterial({ color: Math.random() > 0.5 ? 0x4fc3ff : 0x8b5cf6, size: 0.04, transparent: true, opacity: 1, depthWrite: false });
+    const burst = new THREE.Points(geo, mat);
+    scene.add(burst);
+    const start = performance.now();
+    function step() {
+      const t = (performance.now() - start) / 900;
+      if (t >= 1) { scene.remove(burst); geo.dispose(); mat.dispose(); return; }
+      const arr = geo.attributes.position.array;
+      for (let i = 0; i < count; i++) {
+        arr[i * 3]     += vel[i].x;
+        arr[i * 3 + 1] += vel[i].y - t * 0.001;
+        arr[i * 3 + 2] += vel[i].z;
+      }
+      geo.attributes.position.needsUpdate = true;
+      mat.opacity = 1 - t;
+      requestAnimationFrame(step);
+    }
+    step();
+  }
+
+  /* -------- mouse tracking (relative to the robot's own position, not the window) -------- */
+  const mouse = { x: 0, y: 0 };
+  const mouseTarget = { x: 0, y: 0 };
+  window.addEventListener('pointermove', (e) => {
+    const rect = stage.getBoundingClientRect();
+    const robotCenterX = rect.left + rect.width * 0.5;
+    const robotCenterY = rect.top + rect.height * 0.5;
+    // left of the robot -> negative, right of the robot -> positive, over the robot -> ~0
+    mouse.x = clamp((e.clientX - robotCenterX) / (rect.width * 0.5), -1, 1);
+    mouse.y = clamp((e.clientY - robotCenterY) / (rect.height * 0.5), -1, 1);
+  });
+
+  /* -------- blink state machine -------- */
+  let blinkProgress = 0;
+  let blinkState = 'idle';
+  let nextBlinkAt = performance.now() + rand(2500, 5000);
+  let eyeGlow = 1.6;
+  function scheduleBlink(now) {
+    if (blinkState === 'idle' && now >= nextBlinkAt) {
+      blinkState = 'closing';
+      const roll = Math.random();
+      nextBlinkAt = now + rand(3000, 6000) + (roll > 0.85 ? 400 : 0);
+    }
+  }
+  function updateBlink(dt) {
+    const speed = dt * 9;
+    if (blinkState === 'closing') {
+      blinkProgress = clamp(blinkProgress + speed, 0, 1);
+      if (blinkProgress >= 1) blinkState = 'opening';
+    } else if (blinkState === 'opening') {
+      blinkProgress = clamp(blinkProgress - speed, 0, 1);
+      if (blinkProgress <= 0) blinkState = 'idle';
+    }
+    const s = 1 - blinkProgress * 0.92;
+    leftEye.group.scale.y = s;
+    rightEye.group.scale.y = s;
+  }
+
+  /* -------- speech bubble -------- */
+  const speechBubble = document.getElementById('robotSpeech');
+  const messages = ['Hey there! 👋', 'Need a strategy call?', "Let's grow! 🚀", '+240% and counting', 'AI-optimized 🤖'];
+  let bubbleTimeout = null;
+  function speak(text, duration) {
+    if (!speechBubble) return;
+    speechBubble.textContent = text;
+    speechBubble.classList.add('show');
+    clearTimeout(bubbleTimeout);
+    bubbleTimeout = setTimeout(() => speechBubble.classList.remove('show'), duration);
+  }
+
+  /* -------- wave-on-entry -------- */
+  let waveActive = true;
+  let waveStart = null;
+  let greetingShown = false;
+  const WAVE_DURATION = 2600;
+  function updateWave(elapsedMs) {
+    if (!waveActive) return;
+    if (waveStart === null) waveStart = elapsedMs;
+    if (!greetingShown) {
+      greetingShown = true;
+      speak('Hi there! 👋 Welcome!', 3000);
+    }
+    const t = (elapsedMs - waveStart) / WAVE_DURATION;
+    if (t >= 1) { waveActive = false; rightArm.rotation.z = 0; rightArm.rotation.x = 0; return; }
+    const raise = Math.sin(clamp(t / 0.25, 0, 1) * Math.PI * 0.5);
+    const wobble = Math.sin(t * Math.PI * 9) * (1 - t) * 0.35;
+    rightArm.rotation.z = raise * 2.0 + wobble;
+    rightArm.rotation.x = -raise * 0.25;
+  }
+
+  /* -------- click reaction -------- */
+  const raycaster = new THREE.Raycaster();
+  const ndc = new THREE.Vector2();
+  let jumpActive = false, jumpStart = 0;
+  const JUMP_DURATION = 550;
+  let glowBoostUntil = 0;
+
+  function triggerClickReaction() {
+    jumpActive = true;
+    jumpStart = performance.now();
+    glowBoostUntil = performance.now() + 700;
+    const worldPos = new THREE.Vector3();
+    headPivot.getWorldPosition(worldPos);
+    spawnBurst(worldPos);
+    speak(messages[Math.floor(Math.random() * messages.length)], 1800);
+  }
+  canvas.addEventListener('pointerdown', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    ndc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    ndc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(ndc, camera);
+    const hit = raycaster.intersectObject(hitSphere, false);
+    if (hit.length) triggerClickReaction();
+  });
+
+  let scrollFactor = 0;
+  window.addEventListener('scroll', () => { scrollFactor = clamp(window.scrollY / 800, 0, 1); }, { passive: true });
+
+  /* -------- main animation loop -------- */
+  let lastTime = performance.now();
+  let targetHeadY = 0, targetHeadX = 0, curHeadY = 0, curHeadX = 0;
+  let novaStart = null;
+
+  function animate(now) {
+    requestAnimationFrame(animate);
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+    const t = now / 1000;
+    if (novaStart === null) novaStart = now;
+
+    mouseTarget.x = lerp(mouseTarget.x, mouse.x, 0.08);
+    mouseTarget.y = lerp(mouseTarget.y, mouse.y, 0.08);
+
+    const baseY = -0.25;
+    floatGroup.position.y = Math.sin(t * 1.2) * 0.1;
+    floatGroup.rotation.y = Math.sin(t * 0.5) * 0.08 + mouseTarget.x * 0.12;
+    floatGroup.rotation.z = Math.sin(t * 0.7) * 0.025;
+    robot.position.y = baseY + Math.sin(t * 0.9 + 1) * 0.03 - scrollFactor * 0.15;
+    robot.rotation.y = mouseTarget.x * 0.1;
+
+    targetHeadY = mouseTarget.x * 0.5;
+    targetHeadX = mouseTarget.y * 0.28;
+    curHeadY = lerp(curHeadY, targetHeadY, 0.06);
+    curHeadX = lerp(curHeadX, targetHeadX, 0.06);
+    headPivot.rotation.y = curHeadY;
+    headPivot.rotation.x = clamp(curHeadX, -0.3, 0.35);
+
+    leftEye.dot.position.x = -0.045 + mouseTarget.x * 0.02;
+    leftEye.dot.position.y = 0.05 + mouseTarget.y * 0.015;
+    rightEye.dot.position.x = -0.045 + mouseTarget.x * 0.02;
+    rightEye.dot.position.y = 0.05 + mouseTarget.y * 0.015;
+
+    scheduleBlink(now);
+    updateBlink(dt);
+    updateWave(now - novaStart);
+
+    if (!waveActive) {
+      leftArm.rotation.z = -0.25 + Math.sin(t * 1.4) * 0.05;
+      rightArm.rotation.z = 0.25 + Math.sin(t * 1.4 + 1) * 0.05;
+    }
+
+    if (jumpActive) {
+      const jt = (now - jumpStart) / JUMP_DURATION;
+      if (jt >= 1) jumpActive = false;
+      else floatGroup.position.y += Math.sin(jt * Math.PI) * 0.22;
+    }
+
+    const targetGlow = now < glowBoostUntil ? 3.2 : 1.6;
+    eyeGlow = lerp(eyeGlow, targetGlow, 0.15);
+    eyeMat.emissiveIntensity = eyeGlow;
+
+    purpleGlow.position.x = -1.3 + Math.sin(t * 0.6) * 0.2;
+    particles.rotation.y = t * 0.05;
+    particles.rotation.x = Math.sin(t * 0.2) * 0.05;
+
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(animate);
+}
+</script>
+
+</body>
+</html>
